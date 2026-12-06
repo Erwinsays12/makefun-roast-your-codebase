@@ -14,6 +14,10 @@ ROAST = (
 
 
 def main() -> None:
+    # Self-check against the competition gate before writing: the entry
+    # must be UTF-8 text of 1 to 180 characters, not only white space.
+    if not ROAST or len(ROAST) > 180 or not ROAST.strip():
+        raise SystemExit("roast fails the 1-180 character gate")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ROAST)
